@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Scoreboard{% endblock %}
+
+{% macro team_column(team, goals) %}
+<section class="col team team-{{ team }}" aria-label="{{ team | capitalize }} team">
+  <form method="post" action="{{ url_for('views.goal', team=team) }}">
+    <button type="submit" class="btn btn-link adjust" aria-label="Add a goal">+</button>
+  </form>
+  <p class="goals" data-team="{{ team }}">{{ goals }}</p>
+  <form method="post" action="{{ url_for('views.undo', team=team) }}">
+    <button type="submit" class="btn btn-link adjust" aria-label="Remove a goal">&minus;</button>
+  </form>
+</section>
+{% endmacro %}
+
+{% block content %}
+{% set teams = score | list %}
+<div class="row text-center align-items-center">
+  {{ team_column(teams[0], score[teams[0]]) }}
+  <div class="col-auto separator" aria-hidden="true">:</div>
+  {{ team_column(teams[1], score[teams[1]]) }}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scoreboard.js') }}"></script>
+{% endblock %}

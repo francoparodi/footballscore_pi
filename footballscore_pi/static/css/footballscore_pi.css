@@ -1,0 +1,64 @@
+:root {
+  --red: rgb(212 17 36);
+  --blue: rgb(0 132 213);
+  --accent: #00bc8c;
+  --background: rgb(38 38 38);
+  --score-size: clamp(5rem, 18vw, 11rem);
+  --controls-size: 3rem;
+}
+
+body {
+  background-color: var(--background);
+  font-family: "Press Start 2P", monospace;
+}
+
+.navbar {
+  background: var(--background);
+}
+
+.logo {
+  height: 50px;
+}
+
+main {
+  max-width: 900px;
+}
+
+.goals,
+.separator {
+  font-size: var(--score-size);
+  line-height: 1;
+  margin: 0;
+}
+
+.adjust {
+  font-family: inherit;
+  font-size: var(--controls-size);
+  text-decoration: none;
+  color: inherit;
+}
+
+.team-red {
+  color: var(--red);
+}
+
+.team-blue {
+  color: var(--blue);
+}
+
+.separator {
+  color: var(--accent);
+  animation: blink 1s linear infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .separator {
+    animation: none;
+  }
+}
